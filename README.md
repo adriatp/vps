@@ -105,12 +105,12 @@ git clone https://github.com/adriatp/vps.git
 ### Export db
 
 ```bash
-docker exec mariadb sh -c 'mariadb-dump -u root -p"$MARIADB_ROOT_PASSWORD" chessdle' > "$(date +%Y%m%d%H%M%S).sql"
+docker exec mpc_mariadb sh -c 'mariadb-dump -u root -p"$MARIADB_ROOT_PASSWORD" chessdle' > "$(date +%Y%m%d%H%M%S).sql"
 ```
 
 ### Import db
 
 ```bash
-# docker exec mariadb sh -c 'mariadb -u root -p"$MARIADB_ROOT_PASSWORD" -e "CREATE DATABASE chessdle;"'
+# docker exec mpc_mariadb sh -c 'mariadb -u root -p"$MARIADB_ROOT_PASSWORD" -e "CREATE DATABASE chessdle;"'
 docker exec -i mariadb sh -c 'mariadb -u root -p"$MARIADB_ROOT_PASSWORD" chessdle' < 20260714153045.sql
 ```

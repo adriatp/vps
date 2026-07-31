@@ -32,23 +32,15 @@ else
   echo "mariadb not initialized, skipping."
 fi
 
-# Start all services except caddy and mariadb
+# Start all services except mariadb
 for dir in "$OUT_DIR"/*; do
   [ -d "$dir" ] || continue
   name="$(basename "$dir")"
-  [ "$name" != "caddy" ] && [ "$name" != "mariadb" ] || continue
+  [ "$name" != "mariadb" ] || continue
   if [ -f "$dir/docker-compose.yml" ]; then
     echo "Starting $name..."
     (cd "$dir" && docker compose up -d)
   fi
 done
-
-# Start caddy last
-if [ -f "$OUT_DIR/caddy/docker-compose.yml" ]; then
-  echo "Starting caddy..."
-  (cd "$OUT_DIR/caddy" && docker compose up -d)
-else
-  echo "caddy not initialized, skipping."
-fi
 
 echo "Done."

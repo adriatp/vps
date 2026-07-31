@@ -1,18 +1,18 @@
 services:
-  mariadb:
+  mpc_mariadb:
     image: mariadb:latest
-    container_name: mariadb
+    container_name: mpc_mariadb
     environment:
       MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
     volumes:
-      - mariadb_data:/var/lib/mysql
+      - mpc_mariadb_data:/var/lib/mysql
     networks:
       - internal_network
     restart: unless-stopped
 
 volumes:
-  mariadb_data:
-    name: mariadb_data
+  mpc_mariadb_data:
+    name: mpc_mariadb_data
 
 networks:
   internal_network:
