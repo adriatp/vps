@@ -6,9 +6,15 @@ services:
       - .env
     environment:
       RAILS_ENV: production
+    volumes:
+      - example_app_storage:/rails/storage
     networks:
       - internal_network
     restart: unless-stopped
+
+volumes:
+  example_app_storage:
+    name: example_app_storage
 
 networks:
   internal_network:
